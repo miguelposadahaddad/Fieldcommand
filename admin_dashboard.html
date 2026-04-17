@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Field Command | Admin Dashboard</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Scripts -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#eceeec",
+                        "primary-fixed": "#b1eee4",
+                        "on-background": "#191c1b",
+                        "primary": "#00322d",
+                        "on-error-container": "#93000a",
+                        "surface": "#f8faf8",
+                        "on-secondary-fixed": "#001b3d",
+                        "outline": "#707977",
+                        "inverse-surface": "#2e3130",
+                        "surface-tint": "#2b6860",
+                        "on-tertiary-container": "#fe942d",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f2f4f2",
+                        "background": "#f8faf8",
+                        "secondary-fixed-dim": "#aec7f7",
+                        "tertiary-fixed-dim": "#ffb77d",
+                        "surface-container-high": "#e7e9e7",
+                        "on-primary-container": "#7ebab0",
+                        "secondary-container": "#b6d0ff",
+                        "surface-dim": "#d8dad9",
+                        "on-secondary-container": "#3f5881",
+                        "secondary-fixed": "#d6e3ff",
+                        "secondary": "#465f88",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "primary-container": "#004b44",
+                        "surface-container-highest": "#e1e3e1",
+                        "primary-fixed-dim": "#95d2c8",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#6e3900",
+                        "inverse-on-surface": "#eff1ef",
+                        "tertiary": "#472300",
+                        "on-primary-fixed-variant": "#095049",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#2e476f",
+                        "surface-variant": "#e1e3e1",
+                        "tertiary-container": "#673500",
+                        "on-tertiary-fixed": "#2f1500",
+                        "inverse-primary": "#95d2c8",
+                        "surface-bright": "#f8faf8",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#bfc9c6",
+                        "on-surface-variant": "#3f4947",
+                        "on-primary-fixed": "#00201c",
+                        "tertiary-fixed": "#ffdcc3",
+                        "on-surface": "#191c1b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .brand-font { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface-container-low text-on-surface antialiased flex overflow-hidden">
+<!-- SideNavBar Component -->
+<aside class="hidden md:flex flex-col h-screen w-64 bg-emerald-50 dark:bg-slate-900 text-emerald-900 dark:text-emerald-50 p-4 space-y-2 font-['Inter'] font-medium text-sm transition-all duration-200 ease-in-out">
+<div class="flex items-center gap-3 px-2 py-6 mb-4">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">landscape</span>
+</div>
+<div>
+<h1 class="text-lg font-extrabold text-emerald-900 dark:text-emerald-50 leading-tight">Field Command</h1>
+<p class="text-[10px] uppercase tracking-widest opacity-70">Precision Landscaping</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Dashboard (Active) -->
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-800 text-emerald-900 dark:text-white rounded-lg shadow-sm font-semibold transition-all duration-200 ease-in-out" href="admin_dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<!-- Jobs -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-emerald-800 dark:hover:text-emerald-100 hover:bg-emerald-100/50 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200 ease-in-out" href="scheduling_dispatch.html">
+<span class="material-symbols-outlined">calendar_today</span>
+<span>Jobs</span>
+</a>
+<!-- Customers -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-emerald-800 dark:hover:text-emerald-100 hover:bg-emerald-100/50 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200 ease-in-out" href="client_portal.html">
+<span class="material-symbols-outlined">groups</span>
+<span>Customers</span>
+</a>
+<!-- Technicians -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-emerald-800 dark:hover:text-emerald-100 hover:bg-emerald-100/50 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200 ease-in-out" href="technician_view.html">
+<span class="material-symbols-outlined">badge</span>
+<span>Technicians</span>
+</a>
+<!-- Inventory -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-emerald-800 dark:hover:text-emerald-100 hover:bg-emerald-100/50 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>Inventory</span>
+</a>
+<!-- Reports -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-emerald-800 dark:hover:text-emerald-100 hover:bg-emerald-100/50 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Reports</span>
+</a>
+</nav>
+<div class="pt-4 border-t border-emerald-100 dark:border-slate-800 space-y-1">
+<button class="w-full flex items-center justify-center gap-2 py-3 bg-primary text-on-primary rounded-xl font-bold hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+<span>New Quote</span>
+</button>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-emerald-800 dark:hover:text-emerald-100 hover:bg-emerald-100/50 rounded-lg" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-emerald-800 dark:hover:text-emerald-100 hover:bg-emerald-100/50 rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar Component -->
+<header class="flex justify-between items-center px-4 md:px-6 py-3 w-full bg-emerald-50/70 dark:bg-slate-900/70 backdrop-blur-xl text-emerald-900 dark:text-emerald-50 font-['Manrope'] font-bold tracking-tight fixed top-0 left-0 md:left-64 md:w-[calc(100%-16rem)] z-50 shadow-sm dark:shadow-none">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-highest/50 border-none rounded-xl focus:ring-2 focus:ring-primary text-sm font-body font-normal" placeholder="Search jobs, customers, or techs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2 sm:gap-4">
+<button id="lang-toggle-btn" class="flex items-center gap-1 font-bold text-[10px] uppercase tracking-widest px-2 py-1 rounded bg-surface-container-highest hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[14px]">language</span>
+<span id="current-lang">EN</span>
+</button>
+<button class="p-1 sm:p-2 rounded-lg hover:bg-emerald-100 dark:hover:bg-slate-800 transition-colors active:scale-95 duration-150 hidden sm:block">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-1 sm:p-2 rounded-lg hover:bg-emerald-100 dark:hover:bg-slate-800 transition-colors active:scale-95 duration-150 hidden sm:block">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-[1px] bg-emerald-200 mx-1 sm:mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold leading-tight">Alex Sterling</p>
+<p class="text-[10px] text-slate-500 font-body uppercase">Head of Operations</p>
+</div>
+<img alt="Technician Profile" class="w-10 h-10 rounded-full border-2 border-primary-fixed object-cover" data-alt="professional portrait of a middle-aged male operations manager with a confident smile in a clean office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIBJERlBy3XmNNcCzZQa--ja1-y2T5zjzDfoUiVDQPDuKSESX2TwSWruLnizV9gfyIC6g7EvH5VotSkQadjrgXlM71xoaamnVBwY_95ORNQFAZHzcZr2mCHeXlSHYWn07MyNGXr2KQbE7uaO0ZKjTfTqbqbNg1JRDdfmR58o0LW8W6V4Jm3TTCjJa3Ka-3Yfn-PUNbEOtxUlai9MqH53-AWuqBHBhQPIMU1ifAbGkEzcl4zzPWEVrJhtn6J7KHuG0SgzDFr3KR_m0"/>
+</div>
+</div>
+</header>
+<!-- Scrollable Dashboard Body -->
+<section class="flex-1 overflow-y-auto pt-20 px-4 md:px-8 pb-20 md:pb-12 bg-surface-container-low">
+<div class="max-w-7xl mx-auto space-y-8">
+<!-- Page Title -->
+<div class="flex flex-col md:flex-row gap-4 md:justify-between md:items-end">
+<div>
+<h2 class="text-3xl font-black text-primary leading-tight">Command Center</h2>
+<p class="text-on-surface-variant font-body">Overview for Tuesday, October 24th</p>
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="flex-1 md:flex-none px-4 py-2 rounded-xl bg-surface-container-highest text-on-surface-variant font-bold text-sm hover:bg-surface-container-high transition-colors">Download Report</button>
+<button class="flex-1 md:flex-none px-4 py-2 rounded-xl bg-primary text-on-primary font-bold text-sm hover:opacity-90 transition-all shadow-lg shadow-primary/20">Book Job</button>
+</div>
+</div>
+<!-- Bento Grid Metrics -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-full-none rounded-xl border-none shadow-sm flex flex-col justify-between h-40">
+<div class="flex justify-between">
+<span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Revenue</span>
+<span class="material-symbols-outlined text-primary-container">payments</span>
+</div>
+<div>
+<p class="text-4xl font-black text-primary">$142,840</p>
+<p class="text-xs font-bold text-primary flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-sm">trending_up</span> +12% from last month
+                            </p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border-none shadow-sm flex flex-col justify-between h-40">
+<div class="flex justify-between">
+<span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Active Jobs</span>
+<span class="material-symbols-outlined text-secondary">grass</span>
+</div>
+<div>
+<p class="text-4xl font-black text-on-surface">34</p>
+<p class="text-xs font-body text-slate-500 mt-1">8 completion expected today</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border-none shadow-sm flex flex-col justify-between h-40">
+<div class="flex justify-between">
+<span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Pending Quotes</span>
+<span class="material-symbols-outlined text-tertiary">request_quote</span>
+</div>
+<div>
+<p class="text-4xl font-black text-on-surface">18</p>
+<p class="text-xs font-bold text-tertiary flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-sm">priority_high</span> 3 expiring soon
+                            </p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border-none shadow-sm flex flex-col justify-between h-40">
+<div class="flex justify-between">
+<span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Avg Rating</span>
+<span class="material-symbols-outlined text-orange-400">star</span>
+</div>
+<div>
+<p class="text-4xl font-black text-on-surface">4.92</p>
+<p class="text-xs font-body text-slate-500 mt-1">Based on 1.2k reviews</p>
+</div>
+</div>
+</div>
+<!-- Asymmetric Layout: Revenue Chart & Upcoming Jobs -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Revenue Chart Area -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-8 rounded-xl shadow-sm space-y-6 relative overflow-hidden">
+<div class="flex justify-between items-center">
+<h3 class="text-xl font-black text-primary">Monthly Performance</h3>
+<div class="flex gap-2 text-[11px] font-bold">
+<span class="px-3 py-1 bg-primary text-on-primary rounded-full">REVENUE</span>
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant rounded-full">TARGET</span>
+</div>
+</div>
+<div class="h-64 flex items-end justify-between gap-4 relative">
+<!-- Faked Chart Visuals using CSS -->
+<div class="flex-1 bg-emerald-100/50 rounded-t-lg h-[40%] hover:bg-emerald-200 transition-colors relative group">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-primary text-on-primary text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">$42k</div>
+</div>
+<div class="flex-1 bg-emerald-100/50 rounded-t-lg h-[55%] hover:bg-emerald-200 transition-colors relative group">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-primary text-on-primary text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">$58k</div>
+</div>
+<div class="flex-1 bg-emerald-100/50 rounded-t-lg h-[45%] hover:bg-emerald-200 transition-colors relative group">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-primary text-on-primary text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">$49k</div>
+</div>
+<div class="flex-1 bg-emerald-100/50 rounded-t-lg h-[70%] hover:bg-emerald-200 transition-colors relative group">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-primary text-on-primary text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">$72k</div>
+</div>
+<div class="flex-1 bg-emerald-200/80 rounded-t-lg h-[85%] hover:bg-emerald-300 transition-colors relative group">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-primary text-on-primary text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">$89k</div>
+</div>
+<div class="flex-1 bg-primary rounded-t-lg h-[100%] relative group">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-primary text-on-primary text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">$104k</div>
+</div>
+</div>
+<div class="flex justify-between text-[11px] font-bold text-slate-400 uppercase tracking-widest pt-2">
+<span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span class="text-primary">Oct</span>
+</div>
+</div>
+<!-- Upcoming Jobs (Vertical Slab) -->
+<div class="bg-surface-container p-6 rounded-xl space-y-6">
+<h3 class="text-xl font-black text-primary">Today's Priority</h3>
+<div class="space-y-4">
+<!-- Job 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined">water_drop</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-sm">Estate Irrigation</h4>
+<span class="text-[10px] font-bold bg-secondary-fixed text-on-secondary-fixed px-2 py-1 rounded-md">09:00 AM</span>
+</div>
+<p class="text-xs text-on-surface-variant">Silverman Residence</p>
+<div class="flex items-center gap-1 mt-2">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+<span class="text-[10px] text-slate-500">North Shore District</span>
+</div>
+</div>
+</div>
+<!-- Job 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">cut</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-sm">Pruning &amp; Clearing</h4>
+<span class="text-[10px] font-bold bg-tertiary-fixed text-on-tertiary-fixed px-2 py-1 rounded-md">11:30 AM</span>
+</div>
+<p class="text-xs text-on-surface-variant">Oakwood Tech Park</p>
+<div class="flex items-center gap-1 mt-2">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+<span class="text-[10px] text-slate-500">Corporate Plaza</span>
+</div>
+</div>
+</div>
+<!-- Job 3 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-800">
+<span class="material-symbols-outlined">yard</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-sm">Hardscape Install</h4>
+<span class="text-[10px] font-bold bg-surface-container-highest text-slate-500 px-2 py-1 rounded-md">02:00 PM</span>
+</div>
+<p class="text-xs text-on-surface-variant">Miller Backyard Reno</p>
+<div class="flex items-center gap-1 mt-2">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+<span class="text-[10px] text-slate-500">East Ridge Ave</span>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full py-3 text-sm font-bold text-primary hover:bg-white/50 rounded-xl transition-colors border-2 border-primary/10" onclick="window.location.href='scheduling_dispatch.html'">View Full Schedule</button>
+</div>
+</div>
+<!-- Technician Availability (Full Width Horizontal Scroll) -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm space-y-6">
+<div class="flex flex-col sm:flex-row gap-4 sm:justify-between sm:items-center">
+<h3 class="text-xl font-black text-primary">Team Deployment</h3>
+<div class="flex flex-wrap gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-bold text-slate-500">Available</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-orange-400"></span>
+<span class="text-xs font-bold text-slate-500">On-Site</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<!-- Tech 1 -->
+<div class="p-4 rounded-xl bg-surface-container-low border-2 border-transparent hover:border-primary-fixed transition-all cursor-pointer group" onclick="window.location.href='technician_view.html'">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Technician Marcus" class="w-12 h-12 rounded-full object-cover" data-alt="headshot of a smiling black male technician wearing a green branded polo shirt, outdoors with blurred greenery behind" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjWBWlecLApUg3u8iqSnOAD9QvAGfqMZtctUCR1xvzuSay6j1mLFFa4ShNvlFC1VMpu2q1Od4q1slAjA_3TSuIICLKETdUxt3sFk5r8I53HgeJ3bbc0Cv53h1RW3SGOVClVqqZw2z1GZjil_A3nxQVm8KQ2X7Ph803BzXg7O-W_d8CtYVs6xTiKoLp_PWunnQ3Z0-JgtQ9CQF95dzpDJcJLiJbC1Gu5UJARls0Zy5dNxxNavgrvhUvVDUm9K6RAylwZZFzpfUxGmY"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-surface-container-low"></span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="font-bold text-sm truncate">Marcus Jenkins</p>
+<p class="text-[10px] text-slate-500 font-body uppercase">Senior Specialist</p>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/20 flex justify-between items-center">
+<span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded">AVAILABLE</span>
+<button class="p-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white text-primary">
+<span class="material-symbols-outlined text-sm">chat</span>
+</button>
+</div>
+</div>
+<!-- Tech 2 -->
+<div class="p-4 rounded-xl bg-surface-container-low border-2 border-transparent hover:border-primary-fixed transition-all cursor-pointer group" onclick="window.location.href='technician_view.html'">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Technician Sarah" class="w-12 h-12 rounded-full object-cover" data-alt="professional portrait of a young caucasian woman technician with tied back hair in a work uniform, natural outdoor light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgNGt3xszWgG9D14VLmUU08YAwxCQ_0i2KzVxoBieSqCkKuhGdg_9ikZ_4-1tQYgTAJ8tSEqbo1rJ-znvOLt9fWGFjNj6a0UIEoMEKDOVCkL2EqebsUXMfhZGe7VpuVtvTvh-p29IzQ5oLlOQuoWvqLxT4VGU462PU9rrV9vwr3xlLUYBSf-Npqms0lxvCeMWpEbL6qBPqL7bio6HdcBLp_ZUw9LX2jvQ-bRH0xujpzVqifuWlL4gwHv486vgknmekUDYEa44Ypxs"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-orange-400 border-2 border-surface-container-low"></span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="font-bold text-sm truncate">Sarah Chen</p>
+<p class="text-[10px] text-slate-500 font-body uppercase">Lawn Care Lead</p>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/20 flex justify-between items-center">
+<span class="text-[10px] font-bold text-orange-700 bg-orange-50 px-2 py-1 rounded uppercase">At Job #829</span>
+<button class="p-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white text-primary">
+<span class="material-symbols-outlined text-sm">location_on</span>
+</button>
+</div>
+</div>
+<!-- Tech 3 -->
+<div class="p-4 rounded-xl bg-surface-container-low border-2 border-transparent hover:border-primary-fixed transition-all cursor-pointer group" onclick="window.location.href='technician_view.html'">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Technician Raul" class="w-12 h-12 rounded-full object-cover" data-alt="latino male technician smiling, wearing protective eyewear and a cap, bright morning sun" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHZ3wz-xA4Pk_CPrt8inWFMtDK5iKOqBbafucgi4OmaArP5AGJfErE-IaguKrEFor4GUVdoAFsFl3k1EF20wz-DAvP82SF0_Ub1tcPCP2gQUScrpsTcR3UwhaTlKOtc6hUFqMWxQla2qMP-Nv1NZBh3RGy2rZVtu54CHexZp3PJ6-YdMubzXeOLc1qdL5ENVI0ayyskxqoUpcgwg1hW7IQEdvWCDPES9s3YwXQbEH4ql--GY-X2f6IgFB-uSD-zIfvNEoCs7Wz-J0"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-orange-400 border-2 border-surface-container-low"></span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="font-bold text-sm truncate">Raul Garcia</p>
+<p class="text-[10px] text-slate-500 font-body uppercase">Hardscape Expert</p>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/20 flex justify-between items-center">
+<span class="text-[10px] font-bold text-orange-700 bg-orange-50 px-2 py-1 rounded uppercase">At Job #910</span>
+<button class="p-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white text-primary">
+<span class="material-symbols-outlined text-sm">location_on</span>
+</button>
+</div>
+</div>
+<!-- Tech 4 -->
+<div class="p-4 rounded-xl bg-surface-container-low border-2 border-transparent hover:border-primary-fixed transition-all cursor-pointer group" onclick="window.location.href='technician_view.html'">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Technician Riley" class="w-12 h-12 rounded-full object-cover" data-alt="diverse young non-binary technician with a friendly expression in a green work vest, modern workshop background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA1diQzt_vNJ9ivrGafHbR-c3SjpIZ628FE7x_WNVWiUKkbfRpefkCe8tnobdchktukpstrCmSKErP0LezPPjKjzIgEPapqki_JfB6GwYl6qnADGileiNGl140JbCjDW9Lw9JkwHEYJFojG9lF7Ue6fE-mh_AuW_OdPoIjwYpEExVEWZdWv5NP4BCoghMpouj3rAqRAEDPrgY2UVV69_pWvlQ9GYP3FcBOEySyLORoPhC0vHAnPG_lbhIiqEt6AocaGU_zEob5mIE"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-surface-container-low"></span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="font-bold text-sm truncate">Riley Moss</p>
+<p class="text-[10px] text-slate-500 font-body uppercase">Irrigation Tech</p>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/20 flex justify-between items-center">
+<span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded">AVAILABLE</span>
+<button class="p-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white text-primary">
+<span class="material-symbols-outlined text-sm">chat</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Stats -->
+<footer class="flex flex-col md:flex-row gap-4 md:justify-between md:items-center py-6 border-t border-outline-variant/10 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 text-center md:text-left">
+<p>Field Command OS v4.2.0</p>
+<div class="flex flex-col sm:flex-row gap-2 sm:gap-8 items-center">
+<span class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span> 12 Active Crew Members</span>
+<span class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span> System Latency 42ms</span>
+</div>
+</footer>
+</div>
+</section>
+</main>
+<!-- FAB for quick action (Mobile Only or Contextual) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all md:hidden z-[60] backdrop-blur-md bg-opacity-90">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_task</span>
+</button>
+<script src="app-admin.js"></script>
+</body></html>

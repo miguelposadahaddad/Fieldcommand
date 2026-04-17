@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Field Command - Scheduling &amp; Dispatch</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#eceeec",
+                    "primary-fixed": "#b1eee4",
+                    "on-background": "#191c1b",
+                    "primary": "#00322d",
+                    "on-error-container": "#93000a",
+                    "surface": "#f8faf8",
+                    "on-secondary-fixed": "#001b3d",
+                    "outline": "#707977",
+                    "inverse-surface": "#2e3130",
+                    "surface-tint": "#2b6860",
+                    "on-tertiary-container": "#fe942d",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f2f4f2",
+                    "background": "#f8faf8",
+                    "secondary-fixed-dim": "#aec7f7",
+                    "tertiary-fixed-dim": "#ffb77d",
+                    "surface-container-high": "#e7e9e7",
+                    "on-primary-container": "#7ebab0",
+                    "secondary-container": "#b6d0ff",
+                    "surface-dim": "#d8dad9",
+                    "on-secondary-container": "#3f5881",
+                    "secondary-fixed": "#d6e3ff",
+                    "secondary": "#465f88",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "primary-container": "#004b44",
+                    "surface-container-highest": "#e1e3e1",
+                    "primary-fixed-dim": "#95d2c8",
+                    "on-error": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#6e3900",
+                    "inverse-on-surface": "#eff1ef",
+                    "tertiary": "#472300",
+                    "on-primary-fixed-variant": "#095049",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#2e476f",
+                    "surface-variant": "#e1e3e1",
+                    "tertiary-container": "#673500",
+                    "on-tertiary-fixed": "#2f1500",
+                    "inverse-primary": "#95d2c8",
+                    "surface-bright": "#f8faf8",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#bfc9c6",
+                    "on-surface-variant": "#3f4947",
+                    "on-primary-fixed": "#00201c",
+                    "tertiary-fixed": "#ffdcc3",
+                    "on-surface": "#191c1b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface-container-low font-body text-on-surface antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-full w-64 bg-emerald-50 dark:bg-slate-900 text-emerald-900 dark:text-emerald-50 font-['Inter'] font-medium text-sm p-4 space-y-2 flex-shrink-0 z-40 shadow-sm transition-all duration-200 ease-in-out">
+<div class="flex items-center gap-3 px-2 py-4 mb-4">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">landscape</span>
+</div>
+<div>
+<h1 class="text-lg font-extrabold text-emerald-900 dark:text-emerald-50 leading-tight">Field Command</h1>
+<p class="text-[10px] uppercase tracking-widest opacity-60">Precision Landscaping</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-emerald-100/50 dark:hover:bg-slate-800/50 rounded-lg transition-colors" href="admin_dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<!-- ACTIVE TAB: Jobs -->
+<a class="flex items-center gap-3 px-3 py-2 bg-white dark:bg-slate-800 text-emerald-900 dark:text-white rounded-lg shadow-sm font-semibold" href="scheduling_dispatch.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span>Jobs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-emerald-100/50 dark:hover:bg-slate-800/50 rounded-lg transition-colors" href="client_portal.html">
+<span class="material-symbols-outlined">groups</span>
+<span>Customers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-emerald-100/50 dark:hover:bg-slate-800/50 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-emerald-100/50 dark:hover:bg-slate-800/50 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Reports</span>
+</a>
+</nav>
+<button class="w-full bg-primary text-on-primary py-3 rounded-xl font-bold tracking-tight hover:opacity-90 active:scale-95 duration-150 flex items-center justify-center gap-2 mt-auto">
+<span class="material-symbols-outlined text-sm">add</span>
+            New Quote
+        </button>
+<div class="pt-4 mt-4 border-t border-emerald-200/30 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-emerald-100/50 dark:hover:bg-slate-800/50 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-emerald-100/50 dark:hover:bg-slate-800/50 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-w-0 bg-surface relative">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-0 md:left-64 bg-emerald-50/70 dark:bg-slate-900/70 backdrop-blur-xl z-30 shadow-sm dark:shadow-none flex justify-between items-center px-6 py-3">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative max-w-md w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="w-full bg-surface-container-highest border-none rounded-full pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary" placeholder="Search jobs, customers, or technicians..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-1 sm:gap-2">
+<button id="lang-toggle-btn" class="flex items-center gap-1 font-bold text-[10px] uppercase tracking-widest px-2 py-1 rounded bg-surface-container-highest hover:bg-primary hover:text-on-primary transition-colors text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-[14px]">language</span>
+<span id="current-lang" class="hidden sm:inline">EN</span>
+</button>
+<button class="p-1 sm:p-2 text-slate-600 dark:text-slate-400 hover:bg-emerald-100 dark:hover:bg-slate-800 rounded-full transition-colors active:scale-95 duration-150 hidden sm:block">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-1 sm:p-2 text-slate-600 dark:text-slate-400 hover:bg-emerald-100 dark:hover:bg-slate-800 rounded-full transition-colors active:scale-95 duration-150 hidden sm:block">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-6 w-px bg-outline-variant mx-1 sm:mx-2 hidden sm:block"></div>
+<button class="bg-primary text-on-primary px-3 sm:px-4 py-2 rounded-xl font-headline font-bold text-sm hover:opacity-90 active:scale-95 duration-150 whitespace-nowrap">
+                    Book Job
+                </button>
+<img alt="Technician Profile" class="w-8 h-8 rounded-full border border-outline-variant object-cover ml-2" data-alt="Close-up professional portrait of a landscaping manager in a clean polo shirt, smiling confidently in front of a blurred green nursery background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNPVBf86SCgTv5p9fUIP-2DcExVSWgLupDPTinuonmEeF8cLHPw8t8C0VgTJJKJ8-FeghB0gQCJZoo-mImF3I1G2Ofir2jHEPenMV-9W4ERhLQGFNN4pVbn0JuAmWuo6V6AfoNExF-DI7t7jtkMsPpzfqgx9rgcrFgpsADahQqYwCS4kQjS1o_nTIgKG3vO904NvDyqRlEFdKYAjWog2B6-fBmZBQcZl9L27rjmBBxf6Aq4lZNTfDYlgUOXZDjUtAAIAe2AZXBP2E"/>
+</div>
+</header>
+<!-- Content Area -->
+<div class="flex flex-1 pt-16 h-full overflow-hidden">
+<!-- Filters Sidebar (Custom) -->
+<aside class="hidden lg:flex w-64 bg-surface-container-low border-r border-transparent p-6 flex-col gap-8 overflow-y-auto hide-scrollbar shrink-0">
+<section>
+<h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-4">View Context</h3>
+<div class="flex flex-col gap-1">
+<button class="flex items-center justify-between px-3 py-2 bg-surface-container-lowest rounded-lg shadow-sm text-primary font-semibold">
+<span class="text-sm">Weekly Grid</span>
+<span class="material-symbols-outlined text-sm">calendar_view_week</span>
+</button>
+<button class="flex items-center justify-between px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors">
+<span class="text-sm">Route Map</span>
+<span class="material-symbols-outlined text-sm">map</span>
+</button>
+</div>
+</section>
+<section>
+<h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-4">Technicians</h3>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded text-primary focus:ring-primary h-4 w-4 border-outline" type="checkbox"/>
+<div class="flex-1">
+<p class="text-sm font-medium">Alex Rivera</p>
+<p class="text-[10px] text-on-surface-variant">4 Jobs Today</p>
+</div>
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded text-primary focus:ring-primary h-4 w-4 border-outline" type="checkbox"/>
+<div class="flex-1">
+<p class="text-sm font-medium">Sarah Chen</p>
+<p class="text-[10px] text-on-surface-variant">3 Jobs Today</p>
+</div>
+<div class="w-2 h-2 rounded-full bg-blue-500"></div>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded text-primary focus:ring-primary h-4 w-4 border-outline" type="checkbox"/>
+<div class="flex-1">
+<p class="text-sm font-medium">Marcus Thorne</p>
+<p class="text-[10px] text-on-surface-variant">5 Jobs Today</p>
+</div>
+<div class="w-2 h-2 rounded-full bg-amber-500"></div>
+</label>
+</div>
+</section>
+<div class="mt-auto">
+<div class="bg-surface-container-high rounded-xl p-4">
+<h4 class="text-sm font-bold mb-1">Fleet Status</h4>
+<div class="w-full bg-outline-variant h-1 rounded-full overflow-hidden mt-2">
+<div class="bg-primary w-4/5 h-full"></div>
+</div>
+<p class="text-[10px] mt-2 text-on-surface-variant italic">8 of 10 trucks active</p>
+</div>
+</div>
+</aside>
+<!-- Main Calendar Interface -->
+<div class="flex-1 flex flex-col min-w-0 bg-surface p-6 gap-6">
+<!-- Calendar Header -->
+<div class="flex items-center justify-between">
+<div>
+<h2 class="text-2xl font-headline font-extrabold tracking-tight">Week of Oct 14 - 20, 2024</h2>
+<p class="text-sm text-on-surface-variant">142 total service hours scheduled</p>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-low p-1 rounded-xl">
+<button class="p-2 hover:bg-surface-container-lowest rounded-lg transition-all"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="px-4 py-2 bg-surface-container-lowest rounded-lg shadow-sm text-sm font-bold">Today</button>
+<button class="p-2 hover:bg-surface-container-lowest rounded-lg transition-all"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+<!-- Calendar Grid Container -->
+<div class="flex-1 bg-surface-container-lowest rounded-2xl shadow-sm border-transparent overflow-hidden flex flex-col">
+<!-- Day Header -->
+<div class="grid grid-cols-[80px_repeat(5,1fr)] border-b border-surface-container-highest">
+<div class="p-4 bg-surface-container-low border-r border-surface-container-highest"></div>
+<div class="p-4 text-center border-r border-surface-container-highest dropzone">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Mon</p>
+<p class="text-lg font-headline font-bold">14</p>
+</div>
+<div class="p-4 text-center border-r border-surface-container-highest bg-primary-fixed/10 dropzone">
+<p class="text-[10px] font-bold text-primary uppercase tracking-widest">Tue</p>
+<p class="text-lg font-headline font-bold text-primary">15</p>
+</div>
+<div class="p-4 text-center border-r border-surface-container-highest dropzone">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Wed</p>
+<p class="text-lg font-headline font-bold">16</p>
+</div>
+<div class="p-4 text-center border-r border-surface-container-highest dropzone">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Thu</p>
+<p class="text-lg font-headline font-bold">17</p>
+</div>
+<div class="p-4 text-center dropzone">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Fri</p>
+<p class="text-lg font-headline font-bold">18</p>
+</div>
+</div>
+<!-- Scrollable Grid Body -->
+<div class="flex-1 overflow-y-auto hide-scrollbar relative">
+<div class="grid grid-cols-[80px_repeat(5,1fr)] min-h-[800px]">
+<!-- Time Column -->
+<div class="bg-surface-container-low border-r border-surface-container-highest">
+<div class="h-20 border-b border-surface-container-highest p-2 text-[10px] font-bold text-outline text-right">08:00 AM</div>
+<div class="h-20 border-b border-surface-container-highest p-2 text-[10px] font-bold text-outline text-right">09:00 AM</div>
+<div class="h-20 border-b border-surface-container-highest p-2 text-[10px] font-bold text-outline text-right">10:00 AM</div>
+<div class="h-20 border-b border-surface-container-highest p-2 text-[10px] font-bold text-outline text-right">11:00 AM</div>
+<div class="h-20 border-b border-surface-container-highest p-2 text-[10px] font-bold text-outline text-right">12:00 PM</div>
+<div class="h-20 border-b border-surface-container-highest p-2 text-[10px] font-bold text-outline text-right">01:00 PM</div>
+<div class="h-20 border-b border-surface-container-highest p-2 text-[10px] font-bold text-outline text-right">02:00 PM</div>
+<div class="h-20 border-b border-surface-container-highest p-2 text-[10px] font-bold text-outline text-right">03:00 PM</div>
+<div class="h-20 border-b border-surface-container-highest p-2 text-[10px] font-bold text-outline text-right">04:00 PM</div>
+<div class="h-20 border-b border-surface-container-highest p-2 text-[10px] font-bold text-outline text-right">05:00 PM</div>
+</div>
+<!-- Mon -->
+<div class="relative border-r border-surface-container-highest border-b border-surface-container-highest dropzone">
+<!-- Job Block -->
+<div class="absolute top-2 left-2 right-2 h-36 bg-primary text-on-primary p-3 rounded-xl shadow-md border-l-4 border-primary-fixed-dim cursor-move group transition-all hover:scale-[1.02]">
+<div class="flex justify-between items-start">
+<p class="text-[10px] font-bold opacity-80 uppercase">08:15 AM - 10:00 AM</p>
+<span class="material-symbols-outlined text-xs opacity-0 group-hover:opacity-100">drag_indicator</span>
+</div>
+<h4 class="font-bold text-sm leading-tight mt-1">Estate Mowing</h4>
+<p class="text-[10px] opacity-90 mt-1">Winchester Oaks • Sarah C.</p>
+</div>
+</div>
+<!-- Tue (Active Day) -->
+<div class="relative border-r border-surface-container-highest border-b border-surface-container-highest bg-primary-fixed/5 dropzone">
+<div class="absolute top-44 left-2 right-2 h-24 bg-tertiary-container text-on-tertiary-container p-3 rounded-xl shadow-sm border-l-4 border-tertiary-fixed cursor-move hover:scale-[1.02] transition-all">
+<p class="text-[10px] font-bold opacity-80 uppercase">10:30 AM - 11:45 AM</p>
+<h4 class="font-bold text-sm leading-tight mt-1">Gutter Cleaning</h4>
+<p class="text-[10px] opacity-90 mt-1">442 Pine St • Alex R.</p>
+</div>
+<div class="absolute top-80 left-2 right-2 h-48 bg-secondary-container text-on-secondary-container p-3 rounded-xl shadow-sm border-l-4 border-secondary-fixed-dim cursor-move hover:scale-[1.02] transition-all">
+<p class="text-[10px] font-bold opacity-80 uppercase">01:00 PM - 03:30 PM</p>
+<h4 class="font-bold text-sm leading-tight mt-1">Retaining Wall Repair</h4>
+<p class="text-[10px] opacity-90 mt-1">Civic Center Plaza • Marcus T.</p>
+</div>
+</div>
+<!-- Wed -->
+<div class="relative border-r border-surface-container-highest border-b border-surface-container-highest dropzone">
+<div class="absolute top-20 left-2 right-2 h-28 bg-primary-container text-on-primary-container p-3 rounded-xl shadow-sm border-l-4 border-primary-fixed cursor-move hover:scale-[1.02] transition-all">
+<p class="text-[10px] font-bold opacity-80 uppercase">09:00 AM - 10:30 AM</p>
+<h4 class="font-bold text-sm leading-tight mt-1">Lawn Care</h4>
+<p class="text-[10px] opacity-90 mt-1">Miller Residence • Sarah C.</p>
+</div>
+</div>
+<!-- Thu -->
+<div class="relative border-r border-surface-container-highest border-b border-surface-container-highest dropzone"></div>
+<!-- Fri -->
+<div class="relative border-b border-surface-container-highest dropzone"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Unassigned Sidebar (Custom) -->
+<aside class="hidden xl:flex w-80 bg-surface-container border-l border-transparent p-6 flex-col gap-6 shrink-0 overflow-y-auto">
+<div>
+<h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Backlog</h3>
+<div class="flex items-center justify-between">
+<h2 class="text-lg font-headline font-bold">Unassigned Jobs</h2>
+<span class="px-2 py-0.5 bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-black rounded-full">12</span>
+</div>
+</div>
+<div class="flex flex-col gap-3" id="unassigned-container">
+<!-- Unassigned Card -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border-l-4 border-primary hover:border-l-8 transition-all cursor-grab active:cursor-grabbing group unassigned-job">
+<div class="flex items-start justify-between mb-2 pointer-events-none">
+<span class="text-[10px] font-bold px-2 py-0.5 bg-surface-container-highest rounded text-on-surface-variant uppercase">Standard</span>
+<span class="material-symbols-outlined text-sm text-outline-variant group-hover:text-primary">drag_indicator</span>
+</div>
+<h4 class="text-sm font-bold text-on-surface pointer-events-none job-title">Tree Mulching Service</h4>
+<p class="text-xs text-on-surface-variant mt-1 pointer-events-none">2.5 hours • North Hill District</p>
+<div class="flex items-center gap-2 mt-4 text-[10px] text-primary font-bold pointer-events-none">
+<span class="material-symbols-outlined text-xs">priority_high</span>
+                            Book by Friday
+                        </div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border-l-4 border-secondary-container hover:border-l-8 transition-all cursor-grab active:cursor-grabbing group unassigned-job">
+<div class="flex items-start justify-between mb-2 pointer-events-none">
+<span class="text-[10px] font-bold px-2 py-0.5 bg-surface-container-highest rounded text-on-surface-variant uppercase">Recurring</span>
+<span class="material-symbols-outlined text-sm text-outline-variant group-hover:text-primary">drag_indicator</span>
+</div>
+<h4 class="text-sm font-bold text-on-surface pointer-events-none job-title">Weekly Edging &amp; Trim</h4>
+<p class="text-xs text-on-surface-variant mt-1 pointer-events-none">1 hour • Smith &amp; Sons Paving</p>
+<div class="flex items-center gap-2 mt-4 text-[10px] text-outline font-bold pointer-events-none">
+<span class="material-symbols-outlined text-xs">history</span>
+                            Past Due 2 days
+                        </div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<script src="app-scheduling.js"></script>
+</body></html>
